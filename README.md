@@ -1,4 +1,3 @@
-[README.md](https://github.com/user-attachments/files/35497735/README.md)
 # Mikko's Lectures
 
 Lecture notes for my courses. Pick a course, enter the passcode I gave you if applicable, and have fun studying.
