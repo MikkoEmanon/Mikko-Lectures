@@ -2,46 +2,36 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
   <title>Mikko's Lectures</title>
+  <script>
+    /* apply the saved (or device) theme before first paint */
+    (function(){try{var t=localStorage.getItem("mikko-theme");if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}})();
+  </script>
   <link rel="stylesheet" href="style.css" />
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
 </head>
 <body>
+  <!-- ============ HOME: course cards ============ -->
   <div class="container">
     <div id="course-selection" class="course-selection">
       <h1>Mikko's Lectures</h1>
       <div id="course-list"></div>
     </div>
+  </div>
 
-    <div id="course-viewer" class="course-viewer hidden">
-      <button id="back-btn" class="back-btn">
-        <i class="fas fa-arrow-left"></i> Back to Courses
-      </button>
-      <div class="layout">
-        <main id="main-content" class="main-content">
-          <h2 id="course-title"></h2>
-          <div id="content-area"></div>
-        </main>
-        <aside class="sidebar">
-          <div id="accordion"></div>
-        </aside>
+  <div id="passcode-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-course-title">
+    <div class="modal-content">
+      <h3 id="modal-course-title"></h3>
+      <input type="password" id="passcode-input" placeholder="Enter passcode" autocomplete="off" />
+      <div class="modal-actions">
+        <button id="cancel-btn">Cancel</button>
+        <button id="submit-passcode">Enter</button>
       </div>
-    </div>
-
-    <div id="passcode-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-course-title">
-      <div class="modal-content">
-        <h3 id="modal-course-title"></h3>
-        <input type="password" id="passcode-input" placeholder="Enter passcode" autocomplete="off" />
-        <div class="modal-actions">
-          <button id="cancel-btn">Cancel</button>
-          <button id="submit-passcode">Enter</button>
-        </div>
-        <p id="error-msg" class="error hidden" role="alert">Incorrect passcode</p>
-      </div>
+      <p id="error-msg" class="error hidden" role="alert">Incorrect passcode</p>
     </div>
   </div>
 
@@ -53,15 +43,37 @@
       </span>
       <span class="footer-separator">•</span>
       <span class="footer-item">
-        <i class="fas fa-globe"></i>
-        <a href="https://mikkoemanon.github.io/CV/#about" target="_blank">https://mikkoemanon.github.io/CV/#about</a>
+        <i class="fab fa-linkedin"></i>
+        <a href="https://www.linkedin.com/in/mikko-fidias-phd-362379237/" target="_blank">LinkedIn</a>
       </span>
     </div>
   </footer>
 
-<script data-goatcounter="https://mikko.goatcounter.com/count"
-            async src="//gc.zgo.at/count.js"></script>
-  
+  <!-- ============ READER: shown when a course is opened ============ -->
+  <div id="reader">
+    <header>
+      <button class="ib" id="menu" aria-label="Menu">☰</button>
+      <div class="seg"><button id="back" aria-label="Back to courses">← <span class="bt">Courses</span></button></div>
+      <div class="sp" id="ctitle"></div>
+      <div class="seg" id="langs" role="group" aria-label="Languages"></div>
+      <div class="seg"><button id="fm" aria-label="Smaller text">A−</button><button id="fp" aria-label="Larger text">A+</button></div>
+      <button class="theme-toggle-btn" id="th" type="button" data-theme-toggle><i class="fas fa-moon"></i></button>
+    </header>
+    <aside>
+      <input id="q" type="search" placeholder="Search" autocomplete="off" aria-label="Search">
+      <div id="tree"></div>
+      <div id="res" hidden></div>
+    </aside>
+    <main id="doc">
+      <div id="wrap"><div id="rows"></div><div id="gutters"></div></div>
+      <footer id="ft"></footer>
+    </main>
+    <div id="tb" hidden><button id="tbb"></button></div>
+    <div id="toast" hidden></div>
+  </div>
+
+  <script data-goatcounter="https://mikko.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
   <script src="script.js"></script>
 </body>
