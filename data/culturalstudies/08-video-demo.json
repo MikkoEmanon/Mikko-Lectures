@@ -1,0 +1,12 @@
+{"blocks":[
+{"t": "h2", "en": "VIDEO DEMO", "mn": "ВИДЕО ДЕМО"},
+{"t": "p", "en": "This lesson is just to preview how video blocks look in the reader. The first video is a shared one (no language split), the second pair shows a different video per language.", "mn": "Энэ хичээл нь уншигч дээр видео блок хэрхэн харагдахыг урьдчилан үзэхэд зориулагдсан. Эхний видео нь хуваалцаагүй (хэлээр хуваагдаагүй), хоёр дахь хос нь хэл бүрт өөр видео харуулна."},
+
+{"t": "h3", "en": "Shared video (full width)", "mn": "Хуваалцсан видео (бүтэн өргөн)"},
+{"t": "video", "src": "https://www.youtube.com/watch?v=N0RxRl9allI"},
+
+{"t": "h3", "en": "Per-language video", "mn": "Хэл тус бүрийн видео"},
+{"t": "video", "en": "https://www.youtube.com/watch?v=N0RxRl9allI", "mn": "https://www.tiktok.com/@troycaylak/video/7712570815966973214?is_from_webapp=1&sender_device=pc"},
+
+{"t": "p", "en": "Note: a video block with only `src` renders as one full-width row. A video block with language codes renders inside the normal two-column grid, so each pane gets its own player.", "mn": "Тэмдэглэл: зөвхөн `src`-тэй видео блок нь бүтэн өргөнтэй нэг мөрөөр харагдана. Хэлний кодтой видео блок нь ердийн хоёр баганын тор дотор харагдах тул багана бүр өөрийн плеертой байна."}
+]}

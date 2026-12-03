@@ -1,0 +1,8 @@
+{
+ "id": "culturalstudies",
+ "title": "Cultural Studies",
+ "languages": [
+  {"code": "en", "label": "EN", "name": "English"},
+  {"code": "mn", "label": "МН", "name": "Монгол"}
+ ]
+}
