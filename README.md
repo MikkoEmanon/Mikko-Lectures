@@ -2,7 +2,7 @@
 
 Lecture notes for my courses. Pick a course, enter the passcode I gave you if applicable, and have fun studying.
 
-**Live site:** https://mikkoemanon.github.io/mikko-lectures/
+**Live site:** https://mikkoemanon.github.io/Mikko-Lectures/
 
 ## For students
 
